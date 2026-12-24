@@ -1,2 +1,5 @@
+# ডেমো প্রিভিউর সময় গুগল থেকে লুকানো রাখা হয়েছে; ফাইনাল ডোমেইনে লাইভ করার সময় Disallow: / মুছে Allow: / এবং নিচের Sitemap আনকমেন্ট করুন
 User-agent: *
 Disallow: /
+# Allow: /
+# Sitemap: https://zayvikagency.github.io/sadi-health-care/sitemap.xml

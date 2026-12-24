@@ -180,6 +180,97 @@
       });
     });
 
+    // Interactive Problem Selector (Home page)
+    var pTabs = document.querySelectorAll('.problem-tab');
+    var pPanel = document.getElementById('problem-result');
+    if (pTabs.length && pPanel) {
+      var PROBLEM_GUIDE = {
+        pain: {
+          titleBn: 'কোমর, ঘাড় বা হাঁটু ব্যথা (পিএলআইডি / ফ্রোজেন শোল্ডার)',
+          titleEn: 'Back, Neck, or Knee Pain (PLID / Frozen Shoulder)',
+          descBn: 'ব্যাথা সহ চলাফেরা করা গেলে মিরপুর-১ চেম্বারে এসে ইলেকট্রোথেরাপি ও ম্যানুয়াল থেরাপি নেওয়া সবচেয়ে কার্যকর; বাসায় প্রয়োজন হলে হোম ভিজিট বুক করতে পারেন।',
+          descEn: 'If mobile, visiting our Mirpur-1 clinic for electrotherapy & manual therapy is most effective; home visits are available when needed.',
+          href: 'physiotherapy/',
+          ctaBn: 'চেম্বার ফিজিও বুক করুন →',
+          ctaEn: 'Book Clinic Physio →'
+        },
+        stroke: {
+          titleBn: 'স্ট্রোক, প্যারালাইসিস বা চলাফেরায় অক্ষমতা',
+          titleEn: 'Stroke, Paralysis, or Mobility Loss',
+          descBn: 'স্ট্রোকের পর রোগীকে বাইরে আনা কঠিন হলে আমাদের ফিজিওথেরাপিস্ট বাসায় গিয়ে নিয়মিত নিউরো-রিহ্যাবিলিটেশন ও ব্যায়াম করান।',
+          descEn: 'Our physiotherapist provides structured home neuro-rehabilitation and mobility exercises right at your home.',
+          href: 'home-physio/',
+          ctaBn: 'হোম ফিজিওথেরাপি বুক করুন →',
+          ctaEn: 'Book Home Physio →'
+        },
+        postop: {
+          titleBn: 'অপারেশন বা প্লাস্টার খোলার পর জয়েন্ট শক্ত হওয়া',
+          titleEn: 'Post-Surgery or Post-Cast Joint Stiffness',
+          descBn: 'চিকিৎসকের পরামর্শ অনুযায়ী নিরাপদ জয়েন্ট মোবিলাইজেশন ও মাংসপেশির শক্তি ফেরাতে চেম্বার অথবা বাসায় সেশন নিতে পারেন।',
+          descEn: 'Safe range-of-motion and muscle strengthening supervised at our clinic or your home.',
+          href: 'physiotherapy/',
+          ctaBn: 'চেম্বার বা হোম সেশন দেখুন →',
+          ctaEn: 'View Rehab Options →'
+        },
+        nursing: {
+          titleBn: 'শয্যাশায়ী রোগী, ইনজেকশন, ক্যাথেটার বা ১২/২৪ ঘণ্টা কেয়ার',
+          titleEn: 'Bedridden Care, Injections, Catheter, or 12/24h Caregiver',
+          descBn: 'ইনজেকশন, স্যালাইন, ড্রেসিং, এনজি টিউব/ক্যাথেটার যত্ন এবং বয়স্ক রোগীর সার্বক্ষণিক দেখভালের জন্য বাসায় নার্সিং সেবা নিন।',
+          descEn: 'Skilled home nursing procedures and 12/24-hour trained caregivers tailored for bedridden seniors.',
+          href: 'nursing/',
+          ctaBn: 'হোম নার্সিং বুক করুন →',
+          ctaEn: 'Book Home Nursing →'
+        }
+      };
+
+      function renderProblem(key) {
+        var item = PROBLEM_GUIDE[key] || PROBLEM_GUIDE.pain;
+        var isEn = currentLang === 'en';
+        pTabs.forEach(function (t) {
+          var active = t.getAttribute('data-problem') === key;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        pPanel.innerHTML = '';
+        var h = document.createElement('h3');
+        h.textContent = isEn ? item.titleEn : item.titleBn;
+        var p = document.createElement('p');
+        p.textContent = isEn ? item.descEn : item.descBn;
+        var a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'btn btn-orange';
+        a.textContent = isEn ? item.ctaEn : item.ctaBn;
+        pPanel.appendChild(h);
+        pPanel.appendChild(p);
+        pPanel.appendChild(a);
+      }
+
+      pTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderProblem(tab.getAttribute('data-problem'));
+        });
+      });
+      document.getElementById('lang-toggle')?.addEventListener('click', function () {
+        var active = document.querySelector('.problem-tab.is-active');
+        renderProblem(active ? active.getAttribute('data-problem') : 'pain');
+      });
+      renderProblem('pain');
+    }
+
+    // Blog Category Filter (/blog/)
+    var bFilters = document.querySelectorAll('[data-blog-filter]');
+    if (bFilters.length) {
+      bFilters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-blog-filter');
+          bFilters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          document.querySelectorAll('[data-blog-cat]').forEach(function (card) {
+            card.hidden = !(cat === 'all' || card.getAttribute('data-blog-cat') === cat);
+          });
+        });
+      });
+    }
+
     applyLang();
   }
 
