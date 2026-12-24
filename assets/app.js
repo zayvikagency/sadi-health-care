@@ -1,13 +1,15 @@
 (function () {
   "use strict";
 
-  // ক্লায়েন্ট WhatsApp ও ৩টি Facebook পেজের লিংক (প্রয়োজনে এখান থেকে আপডেট করুন)
+  // ক্লায়েন্ট WhatsApp ও ৩টি Facebook পেজের লিংক (Facebook পেজ তৈরি হলে আনকমেন্ট করে লিংক বসান)
   var CLIENT_WHATSAPP = '8801700919989';
+  /*
   var FB_PAGES = {
     physio: 'https://www.facebook.com/FB_PAGE_1',
     homePhysio: 'https://www.facebook.com/FB_PAGE_2',
     nursing: 'https://www.facebook.com/FB_PAGE_3'
   };
+  */
 
   var STORAGE_KEY = 'sadi_bookings_v1';
   var currentLang = localStorage.getItem('sadi_lang') === 'en' ? 'en' : 'bn';
@@ -75,11 +77,12 @@
   function init() {
     var dhaka = getDhakaToday();
 
-    // Update Facebook links from FB_PAGES constants
+    /* Facebook links (পরে লাইভ পেজ লিংক এলে চালু করা হবে)
     document.querySelectorAll('[data-fb]').forEach(function (a) {
       var key = a.getAttribute('data-fb');
       if (FB_PAGES[key]) a.href = FB_PAGES[key];
     });
+    */
 
     // Mobile drawer
     var mBtn = document.getElementById('menu-toggle');
